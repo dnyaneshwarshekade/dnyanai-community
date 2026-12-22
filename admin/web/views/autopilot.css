@@ -1,0 +1,74 @@
+.app.fit-page .view:has(.pilot) { container: autopilot / inline-size; overflow:auto }
+.pg.pilot {
+  --edge:rgb(var(--line));
+  --rule:rgb(var(--line-subtle));
+  --quiet:rgb(var(--fg-muted));
+  --gap:12px;
+  display:flex;
+  flex-direction:column;
+  overflow-wrap:anywhere;
+}
+.pilot-content { display:flex; flex:1 0 auto; flex-direction:column; gap:inherit; min-width:0 }
+.pilot-content > *, .pilot .pilot-header { flex-shrink:0 }
+.pilot-toolbar { display:flex; align-items:center; flex-wrap:wrap; gap:8px 14px; padding:9px 14px }
+.pilot-caption { flex:1 1 280px; min-width:0 }
+.pilot .seg { max-width:100%; overflow-x:auto }
+.pilot-nav a {
+  display:inline-flex; align-items:center; justify-content:center; gap:6px;
+  padding:6px 10px; font-size:13px; color:rgb(var(--fg-muted)); text-decoration:none;
+}
+.pilot-nav a + a { border-left:1px solid var(--rule) }
+.pilot-nav a:hover { background:rgb(var(--hover)) }
+.pilot-nav a[aria-current] { background:rgb(var(--brand) / .12); color:rgb(var(--brand-dark)); font-weight:700 }
+.pilot-nav a:focus-visible, .pilot .seg button:focus-visible { outline-offset:-2px }
+.pilot-notice { padding:8px 12px; border-radius:var(--r-control); background:rgb(var(--warn-bg)); color:rgb(var(--warn-ink)) }
+.pilot .pilot-metrics, .pilot-performance dl { display:grid; gap:8px; grid-template-columns:repeat(4,minmax(0,1fr)) }
+.pilot-metrics button .value { display:block }
+.pilot-performance { font-size:13px }
+.pilot-performance summary { cursor:pointer; font-weight:600 }
+.pilot-performance dl { padding:10px 0 0 }
+.pilot-performance dt { font-weight:600 }
+.pilot-health, .pilot .pilot-schedule {
+  flex:1 0 auto; display:grid; gap:inherit; min-width:0; height:auto;
+  grid-template-areas:none; grid-template-rows:auto;
+  grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);
+}
+.pilot-health > .panel, .pilot .pilot-schedule > .panel { grid-area:auto; margin:0; min-width:0 }
+.pg.pilot .panel > .panel-head, .pilot .ap-tabs-right, .pilot .run-head,
+.pilot .sc-card header, .pilot .sc-actions, .pilot .btn-row { flex-wrap:wrap }
+.pilot .ap-tabs-right, .pilot .run-task, .pilot .run-meta, .pilot .sc-meta { min-width:0; max-width:100% }
+.pilot .panel > .panel-body { overflow:auto; max-height:55vh }
+.pilot .ap-sensors :is(td,th):last-child { display:table-cell }
+.pilot .ap-sensors td:first-child .muted, .pilot .sc-feed-top strong { white-space:normal; max-width:none }
+.pilot .ap-sensors td:last-child > div { display:block; margin:0 }
+.pilot-icon { color:rgb(var(--brand-dark)) }
+.pilot-setup { max-width:530px; margin:0 auto; display:grid; justify-items:center; gap:8px; text-align:center; padding:clamp(12px,2vw,32px) 0; font-size:13px }
+.pilot-setup h3 { margin-top:5px; font-size:17px }
+.pilot-setup dl { width:100%; margin:10px 0; text-align:left; background:rgb(var(--surface)); border:1px solid var(--rule); border-radius:var(--r-card) }
+.pilot-setup dl > div { padding:12px 16px }
+.pilot-setup dl > div + div { border-top:1px solid var(--rule) }
+.pilot-setup dt { color:var(--quiet); font-size:11.5px; margin-bottom:2px }
+.pilot-setup dd { color:rgb(var(--fg)) }
+.pilot-setup button { color:rgb(var(--info-ink)); padding:5px 12px; font-weight:600 }
+
+/* Keep each desktop list scrollable while leaving room for wrapped controls. */
+@media (min-width:1024px) and (min-height:560px) {
+  @container autopilot (min-width:960px) {
+    .pilot-health, .pilot .pilot-schedule { flex:1 0 0; grid-auto-rows:minmax(195px,1fr); grid-template-rows:none }
+    .pilot-health { min-height:402px }
+    .pilot .pilot-schedule { min-height:320px }
+    .pilot .panel > .panel-body { max-height:none }
+  }
+}
+@container autopilot (max-width:959px) {
+  .pilot-health, .pilot .pilot-schedule { grid-template-columns:minmax(0,1fr) }
+}
+@container autopilot (max-width:680px) {
+  .pilot .pilot-metrics, .pilot-performance dl { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .pilot-toolbar { padding:10px }
+  .pilot-nav { width:100% }
+  .pilot-nav a { flex:1; font-size:12px; padding:7px 4px; text-align:center }
+  .pilot-nav svg, .pilot-nav .ap-count, .pilot .ap-tabs .ap-count:not(.has) { display:none }
+  .pilot .ap-tabs button { padding:7px; font-size:12px; gap:4px }
+  .pilot .ap-sensors td:first-child { min-width:120px }
+}

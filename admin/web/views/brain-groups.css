@@ -1,0 +1,17 @@
+.bgroups { overflow: auto; min-height: 0; display: grid; grid-template-columns: minmax(0,1fr); align-content: start; gap: 12px; font-size: 13px; line-height: 1.5; }
+.bgroups h2, .bgroups h3, .bgroups p { margin: 0; }
+.bgroups h2 { font-size: 18px; }
+.bgroups h3 { font-size: 14px; margin-top: 6px; }
+.bgroups > p, .bgroups small, .bgroups button span { color: rgb(var(--fg-muted)); }
+.bgroups-metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%,110px), 1fr)); gap: 8px; }
+.bgroups-metrics div, .bgroups article, .bgroups > button { padding: 12px; background: rgb(var(--sunk)); border: 1px solid rgb(var(--line)); border-radius: 10px; }
+.bgroups-metrics strong { display: block; font-size: 20px; font-variant-numeric: tabular-nums; }
+.bgroups > button, .bgroups nav { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
+.bgroups > button { text-align: left; background: rgb(var(--surface)); cursor: pointer; }
+.bgroups > button:hover, .bgroups > button[aria-pressed=true] { border-color: rgb(var(--brand)); background: rgb(var(--active)); }
+.bgroups article p { margin-top: 8px; overflow-wrap: anywhere; white-space: pre-wrap; }
+.bgroups article p + p { border-top: 1px solid rgb(var(--line)); padding-top: 8px; }
+.bgroups form { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 8px; }
+.bgroups select { grid-column: 1 / -1; }
+.bgroups select, .bgroups input { padding: 8px; min-width: 0; background: rgb(var(--surface)); color: inherit; border: 1px solid rgb(var(--line)); border-radius: 7px; }
+.br-scene-panel .pg-tabs { max-width: 100%; overflow-x: auto; }

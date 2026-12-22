@@ -1,0 +1,54 @@
+[project]
+name = "dnyanai-community"
+version = "0.1.0"
+description = "DnyanAI v2 Python Backend (FastAPI API Gateway, Fast-Path Router, Runners, Checkpointed DAGs)"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn>=0.32.0",
+    "pydantic>=2.9.0",
+    "pydantic-settings>=2.6.0",
+    "httpx>=0.27.0",
+    "markdown-it-py>=4.2,<5",
+    "aiosqlite>=0.20.0",
+    "apscheduler>=3.10.4",
+    "pillow>=12,<14",
+    "pypdfium2>=5,<6",
+    "av>=16,<20",
+]
+
+[project.optional-dependencies]
+semantic = ["fastembed>=0.10,<1", "numpy>=2"]
+dev = [
+    "pytest>=8.3.0",
+    "pytest-asyncio>=0.24.0",
+    "ruff>=0.7.0",
+]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["E501", "B008"]
+
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+py-modules = ["dnyanai"]
+
+[tool.setuptools.packages.find]
+include = ["app", "app.*"]
+
+[tool.setuptools.package-data]
+"app" = ["_build.json"]
+"app.teams" = ["migrations/*.sql"]

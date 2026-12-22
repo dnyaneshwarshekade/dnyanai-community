@@ -1,0 +1,92 @@
+.office{
+  position:relative;
+  isolation:isolate;
+  width:100%;
+  height:100%;
+  min-width:0;
+  min-height:0;
+  overflow:hidden;
+  background:#12151a;
+  color:#dbe8f7;
+  color-scheme:dark;
+  container-type:inline-size;
+  --iso-edge:#474d5a;
+}
+.viewport,.viewport canvas{position:absolute;inset:0;width:100%;height:100%}
+.viewport{cursor:grab;touch-action:none;user-select:none;overscroll-behavior:contain;overflow:hidden}
+.viewport canvas{display:block}
+.viewport canvas:focus-visible{outline:2px solid #ff984b;outline-offset:-3px}
+.office .reader{
+  overflow:hidden;position:absolute;clip-path:inset(100%);width:1px;height:1px;white-space:nowrap;
+}
+.office .hotspot,.office .tip{position:absolute;top:0;left:0}
+.office .hotspot{display:flex;align-items:stretch;height:0;width:0}
+.office [hidden]{display:none!important}
+.office .hotspot button{
+  background:none;border:0;border-radius:7px;box-shadow:none;color:transparent;
+  margin:0;padding:0;height:100%;min-height:0;min-width:0;flex:1;cursor:pointer;
+}
+.office .hotspot button+button{flex:none;width:var(--toggle-width)}
+.office .hotspot button:focus-visible,.office .panel button:focus-visible,.office .directory:focus-visible{
+  outline:2px solid #ffbc7b;outline-offset:-2px;
+}
+.office .tip{
+  width:max-content;max-width:min(260px,95%);pointer-events:none;z-index:2;
+  background:#101217f5;border:1px solid #676e7d;border-radius:8px;
+  padding:8px 12px;box-shadow:0 6px 18px #0c0e12a6;
+  font-size:12px;line-height:1.4;overflow-wrap:anywhere;
+}
+.office .tip strong,.office .panel strong{display:block;color:#f2f7fc;font-size:13px;font-weight:700}
+.office .tip span{display:block;color:#c1d7e9;margin-top:2px}
+.office .directory,.office .panelHead button,.office .row>button+button{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  color:#e2eef8;cursor:pointer;font-size:12px;font-weight:600;
+  background:#1c212aed;border:1px solid var(--iso-edge);border-radius:7px;
+  min-height:31px;min-width:31px;padding:0;
+}
+.office .directory{position:absolute;top:9px;left:10px;padding:0 10px;height:33px;z-index:2}
+.office .directory:hover,.office .directory[aria-expanded="true"],.office .panelHead button:hover,.office .row>button+button:hover{
+  border-color:#ffa75c;color:#ffbc7b;background:#31353e;
+}
+.office .panel{
+  position:absolute;top:49px;left:10px;max-height:calc(100% - 59px);
+  display:flex;flex-direction:column;gap:8px;
+  width:min(300px,calc(100% - 20px));padding:12px;
+  color:#c2d8e8;font-size:12px;line-height:1.5;
+  background:#14181ffa;border:1px solid var(--iso-edge);border-radius:11px;
+  box-shadow:0 12px 34px #0a0c10a6;z-index:3;outline:none;
+}
+.office .panelHead,.office .row,.office .find,.office .overview{display:flex;align-items:center;gap:6px}
+.office .panelHead strong{flex:1;min-width:0;overflow-wrap:anywhere}
+.office .panelHead button{flex:none}
+.office .overview{
+  padding:6px 8px;background:#2b313e;border:0;border-radius:6px;
+  color:#a1ede8;font-size:12px;text-align:left;justify-content:space-between;cursor:pointer;
+}
+.office .find{background:#0c0e13;border:1px solid #4e5460;border-radius:6px;padding:0 8px}
+.office .find:focus-within{border-color:#ffb069}
+.office .find input{
+  flex:1;min-width:0;width:100%;border:0;outline:none;background:transparent;
+  line-height:28px;font-size:12px;color:#f4f8fc;padding:2px 0;box-shadow:none;
+}
+.office .find input::placeholder{color:#91a9bd}
+.office .results{overflow:auto;scrollbar-width:thin;overscroll-behavior:contain;min-height:0}
+.office .results h4{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#97b4cd;margin:12px 5px 5px}
+.office .results h4:first-child{margin-top:4px}
+.office .results p{color:#aec0d5;margin:6px}
+.office .panel .item{
+  align-items:center;display:flex;gap:9px;width:100%;min-width:0;
+  cursor:pointer;text-align:left;color:#f1f7fa;overflow-wrap:anywhere;
+  background:transparent;border:0;border-radius:6px;
+  font-size:12px;font-weight:600;line-height:1.4;padding:8px 6px;
+}
+.office .panel .item i{border-radius:50%;width:7px;height:7px;flex:none}
+.office .panel .item small{display:block;color:#adbed2;font-size:11px;font-weight:500}
+.office .panel .item:hover,.office .panel .item[aria-pressed="true"]{background:#282e3b}
+.office .row>button+button{margin-right:3px}
+.office .warning{position:absolute;left:12px;top:52px;max-width:80%;color:#ffc37c;background:#212630;border-radius:6px;padding:8px}
+@container (max-width:399px) {
+  .office .directory{width:34px;padding:0}
+  .office .directory span{display:none}
+  .office .panel{width:calc(100% - 20px)}
+}

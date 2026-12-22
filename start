@@ -1,0 +1,43 @@
+#!/usr/bin/env bash
+set -euo pipefail
+umask 077
+root=$(cd "$(dirname "$0")" && pwd)
+cd "$root"
+data="${DNYAN_DATA:-$HOME/.local/share/dnyanai-community}"
+[[ $data = /* && $data != "$HOME" ]] || { echo 'Use an absolute, dedicated DNYAN_DATA directory.' >&2; exit 1; }
+case "${1:-setup}" in
+ token) test -t 1 || { echo 'Run ./start token in an interactive terminal.' >&2; exit 1; }
+        exec cat "$data/.config/dnyanai/admin.token" ;;
+ setup|dashboard|init|build|test) ;;
+ *) echo 'Usage: ./start [setup|token|dashboard|init|build|test]' >&2; exit 2 ;;
+esac
+command -v uv >/dev/null || { echo 'Install uv for Python 3.12 first.' >&2; exit 1; }
+backend=$root/dnyanai-v2/backend
+web=$root/admin/web
+venv=$root/.venv
+if [[ ! -x "$venv/bin/python" ]]; then uv venv --python 3.12 "$venv"; fi
+if [[ ${1:-setup} = test ]]; then
+  uv pip install --python "$venv/bin/python" -r "$backend/pyproject.toml" --extra dev
+  cd "$backend"
+  test_home=$(mktemp -d)
+  trap 'rm -rf -- "$test_home"' EXIT
+  env -i HOME="$test_home" PATH="$PATH" "$venv/bin/python" -m pytest -q
+  exit 0
+fi
+uv pip install --python "$venv/bin/python" -r "$backend/pyproject.toml"
+if [[ ${1:-setup} != init && ( ! -f "$web/out/index.html" || ${1:-setup} = build ) ]]; then
+  command -v npm >/dev/null && node -e 'process.exit(Number(process.versions.node.split(".")[0]) < 22 ? 1 : 0)' || {
+    echo 'Install Node.js 22 or later and npm.' >&2; exit 1; }
+  (cd "$web" && npm ci --no-audit --no-fund && NEXT_TELEMETRY_DISABLED=1 npm run build)
+fi
+[[ ${1:-setup} != build ]] || exit 0
+mkdir -p "$data"
+cd "$backend"
+run=(env -i DNYANAI_STANDALONE_BRIDGE=1 HOME="$data" PATH="$venv/bin:$PATH" LANG=C.UTF-8 DNYANADMIN_PORT="${DNYAN_PORT:-8790}" DNYANADMIN_PUBLIC_DIR="$web/out" "$venv/bin/python")
+case "${1:-setup}" in
+ dashboard)
+   "${run[@]}" -m app.setup
+   exec "${run[@]}" -m uvicorn app.main:app --host 127.0.0.1 --port "${DNYAN_PORT:-8790}" --no-proxy-headers ;;
+ init) exec "${run[@]}" -m app.setup ;;
+ setup) exec "${run[@]}" -m app.setup --serve ;;
+esac
